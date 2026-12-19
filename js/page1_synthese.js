@@ -20,9 +20,9 @@ export function Synthese({ D }) {
   const etrangers = 1 - K.part_arabe;
   const tuiles = [
     { p: "fonds", nom: "نسخ في الرفوف", val: nombre(K.exemplaires), ctx: `في ${nb(K.categories, "categorie")}، ${pct(K.part_arabe)} منها بالعربية` },
-    { p: "rayons", nom: "عناوين مختلفة", val: nombre(K.titres), ctx: `من أصل ${nb(K.exemplaires, "exemplaire")}` },
+    { p: "rayons", nom: "عناوين مختلفة", val: nombre(K.titres), ctx: `من أصل ${nb(K.exemplaires, "exemplaire")}؛ السلسلة تُعد عنوانا واحدا` },
     { p: "fonds", nom: "مؤلفون", val: nombre(K.auteurs), ctx: "بعد توحيد صيغ كتابة أشهر الأسماء" },
-    { p: "temps", nom: "إعارات منذ يناير 2024", val: nombre(K.prets_total_mois), ctx: `${nombre(K.prets_par_livre, 2)} إعارة لكل كتاب في المتوسط` },
+    { p: "temps", nom: "إعارات منذ يناير 2024", val: nombre(K.prets_total_mois), ctx: `${nombre(K.prets_par_livre, 2)} إعارة لكل كتاب` + (K.prets_total_categories === K.prets_total_mois ? " في المتوسط" : `، محسوبة على ${nombre(K.prets_total_categories)} إعارة معروفة القسم`) },
     { p: "temps", nom: "إعارات في الشهر سنة 2026", val: nombre(K.prets_mois_2026, 1), ecart: `${evol >= 0 ? "▲" : "▼"} ${signe(evol * 100, 1, "%")}`, ctx: `مقابل ${nombre(K.prets_mois_2025, 1)} في 2025` },
     { p: "qualite", nom: "بطاقات تحتاج مراجعة", val: nombre(K.fiches_a_verifier), ctx: `${pct(K.fiches_a_verifier / K.exemplaires)} من الفهرس`, alerte: K.fiches_a_verifier > 0 },
   ];

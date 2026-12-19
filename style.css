@@ -17,7 +17,11 @@ button, input, select { font: inherit; color: inherit; }
 .entete-int { max-width: 1240px; margin: 0 auto; padding: 0 20px; display: flex; align-items: center; gap: 24px; }
 .marque { display: flex; align-items: center; padding: 8px 0; flex: none; }
 .marque img { height: 48px; width: auto; display: block; }
-.menu { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; flex: 1; }
+.menu-cadre { position: relative; flex: 1; min-width: 0; }
+.menu { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+.fleche { position: absolute; top: 0; bottom: 0; z-index: 1; width: 52px; border: 0; padding: 0 8px 4px; font-size: 26px; line-height: 1; color: var(--petrole); cursor: pointer; }
+.fleche.avant { right: 0; text-align: right; background: linear-gradient(to left, #fff 55%, #fff0); }
+.fleche.apres { left: 0; text-align: left; background: linear-gradient(to right, #fff 55%, #fff0); }
 .menu::-webkit-scrollbar { display: none; }
 .menu a { flex: none; padding: 20px 12px 17px; border-bottom: 3px solid transparent; color: var(--second); text-decoration: none; font-weight: 500; white-space: nowrap; }
 .menu a:hover { color: var(--petrole); }
@@ -110,7 +114,7 @@ td.n, th.n { font-variant-numeric: tabular-nums; }
 .chaleur td { text-align: center; vertical-align: middle; padding: 0; height: 34px; border: 2px solid #fff; font-variant-numeric: tabular-nums; border-radius: 4px; }
 .chaleur th[scope=row] { background: none; color: var(--texte); font-weight: 400; padding: 0 0 0 10px; }
 .chaleur th[scope=row] button { border: 0; background: none; padding: 4px 0; cursor: pointer; text-align: start; }
-.chaleur th[scope=col] { background: none; color: var(--second); white-space: normal; text-align: center; vertical-align: bottom; line-height: 1.35; min-width: 76px; }
+.chaleur th[scope=col] { background: none; color: var(--second); white-space: normal; text-align: center; vertical-align: bottom; line-height: 1.35; min-width: 54px; padding: 8px 5px; }
 
 /* Rayons */
 .barre-titre { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 4fr); gap: 4px 16px; padding: 8px 0; border-bottom: 1px solid var(--bord); align-items: center; }
@@ -129,6 +133,11 @@ td.n, th.n { font-variant-numeric: tabular-nums; }
 .champ input, .champ select { width: 100%; height: 42px; border: 1px solid #cbd5e1; border-radius: 8px; padding: 0 12px; background: #fff; font-size: 16px; font-weight: 400; }
 .recherche .bouton { height: 42px; padding: 0 24px; }
 .deplier { display: none; }
+.entete-tri { border: 0; background: none; padding: 0; color: inherit; font-weight: inherit; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+.entete-tri span { font-size: 11px; opacity: .75; }
+.entete-tri:focus-visible { outline-color: #fff; }
+th[aria-sort] .entete-tri span { opacity: 1; }
+.champ.tri { display: none; }
 .compte { margin: 20px 0 10px; font-weight: 600; color: var(--petrole); font-size: 17px; }
 .pagination { display: flex; align-items: center; gap: 12px; justify-content: center; margin-top: 16px; }
 
@@ -166,7 +175,7 @@ footer div { max-width: 1240px; margin: 0 auto; padding: 16px 20px; color: var(-
   .ouvert .recherche .repli { display: grid; }
   .ouvert .recherche.second { margin-top: 12px; }
   .ouvert .recherche.second .bouton { display: block; }
-  .chaleur th[scope=col] { writing-mode: vertical-rl; min-width: 0; text-align: start; white-space: nowrap; padding: 4px 0; }
+  .champ.tri { display: grid; margin-bottom: 12px; }
   .chaleur th[scope=row] { padding-left: 4px; }
   /* Les lignes du catalogue deviennent des fiches */
   .fiches thead { display: none; }
@@ -176,5 +185,12 @@ footer div { max-width: 1240px; margin: 0 auto; padding: 16px 20px; color: var(-
   .fiches td[data-nom]::before { content: attr(data-nom) "‏: "; color: var(--second); }
   .fiches td.ligne { display: inline-block; margin-inline-end: 12px; }
   .fiches td.principal { font-weight: 600; font-size: 16px; }
+}
+@media (max-width: 480px) {
+  /* Cinq colonnes ne tiennent pas à plat : en-têtes verticaux, sur deux lignes */
+  .chaleur { width: calc(100% - 2px); table-layout: fixed; } /* la bordure fusionnée dépasse d'un pixel */
+  .chaleur thead th:first-child { width: 40%; }
+  .chaleur th[scope=col] { min-width: 0; padding: 4px 0; }
+  .chaleur th[scope=col] span { display: inline-block; writing-mode: vertical-rl; max-height: 104px; text-align: start; line-height: 1.2; }
 }
 @media print { .entete, .selection, .bouton { display: none; } .carte { break-inside: avoid; } }

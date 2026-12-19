@@ -21,7 +21,7 @@ export function Rayons({ D, etat, agir }) {
           h("div", { className: "piste" }, h("i", { style: { width: `${d.n / max * 78}%`, background: d === D.multiples[0] ? C.petrole : C.clair } }), nombre(d.n)))) : vide,
         multiples.length > 15 && h("button", { className: "bouton", style: { marginTop: 12 }, onClick: () => setTout(!tout) }, tout ? "عرض أقل" : `عرض الكل (${nombre(multiples.length)})`)),
       h("div", { className: "pile" },
-        h(Carte, { titre: `${pct(distribution[0].titres / totalTitres)} من العناوين في نسخة واحدة فقط`, sous: "عدد العناوين حسب عدد نسخها", note: `كل جزء من سلسلة محسوب وحده هنا، لذلك يزيد المجموع (${nombre(totalTitres)}) على عدد العناوين المختلفة (${nombre(D.K.titres)}).`,
+        h(Carte, { titre: `${pct(distribution[0].titres / totalTitres)} من العناوين في نسخة واحدة فقط`, sous: "عدد العناوين حسب عدد نسخها؛ كل جزء من سلسلة محسوب وحده", note: `كل جزء من سلسلة، وكل عنوان موجود في أكثر من قسم، محسوب وحده هنا، لذلك يزيد المجموع (${nombre(totalTitres)}) على عدد العناوين المختلفة (${nombre(D.K.titres)}).`,
           table: { colonnes: ["النسخ", "العناوين"], lignes: distribution.map((d, i) => [NOMS[i], nombre(d.titres)]) } },
           h(Barres, { nom: "النسخ لكل عنوان", agir, pas: 34, lignes: distribution.map((d, i) => ({ cle: i, nom: NOMS[i], valeur: d.titres, texte: nombre(d.titres), couleur: i ? C.clair : C.petrole, bulle: { titre: nb(d.titres, "titre"), lignes: [NOMS[i], pct(d.titres / totalTitres)] } })) })),
         h(Carte, { titre: `${nb(inc.length, "serie")} تظهر ناقصة${groupees ? `، منها ${nombre(groupees)} قد تكون أجزاء مجلدة معا` : ""}`, sous: "كل مربع جزء: ممتلئ إن وُجد، ومتقطع إن نقص",

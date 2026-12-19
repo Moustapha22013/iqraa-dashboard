@@ -31,7 +31,7 @@ export function Qualite({ D, etat, agir }) {
         h(Carte, { titre: `${pct(parMotif[0].n / anomalies.length)} من المشكلات من نوع واحد: ${parMotif[0].m}`, sous: "عدد البطاقات حسب السبب؛ انقر لتصفية القائمة", table: { colonnes: ["السبب", "البطاقات"], lignes: parMotif.map(d => [d.m, nombre(d.n)]) } },
           h(Barres, { nom: "الأسباب", agir, pas: 36, lignes: parMotif.map((d, i) => ({ cle: d.m, nom: d.m, valeur: d.n, texte: nombre(d.n), couleur: i ? C.clair : C.petrole, att: motif && motif !== d.m, clic: () => setMotif(motif === d.m ? "" : d.m), bulle: { titre: nb(d.n, "fiche"), lignes: [d.m] } })) }))),
       h(Carte, { titre: `${pct(top3)} من البطاقات في ثلاثة أقسام: ${cats.slice(0, 3).map(c => `«${c}»`).join(" و")}`, sous: "عدد البطاقات حسب القسم والسبب؛ الأقسام السليمة غير معروضة" },
-        h("div", { className: "defile" }, h("table", { className: "chaleur" }, h("thead", null, h("tr", null, h("th", { scope: "col" }), motifs.map(m => h("th", { key: m, scope: "col" }, m)))),
+        h("div", { className: "defile" }, h("table", { className: "chaleur" }, h("thead", null, h("tr", null, h("th", { scope: "col" }), motifs.map(m => h("th", { key: m, scope: "col" }, h("span", null, m))))),
           h("tbody", null, cats.map(c => h("tr", { key: c, className: etat.categorie && etat.categorie !== c ? "estompe" : null }, h("th", { scope: "row" }, h("button", { onClick: () => agir.categorie(c) }, c)),
             motifs.map(m => { const n = compte.get(c).get(m) || 0; return h("td", { key: m, title: `${c}، ${m}: ${n}`, style: n ? { background: teinte(n), color: n > max * .4 ? "#fff" : C.texte } : { color: "#94a3b8" } }, n ? nombre(n) : "·"); }))))))),
       h("section", { className: "carte large" },
